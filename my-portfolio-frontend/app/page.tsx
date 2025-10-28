@@ -9,8 +9,26 @@ const BRAND_RED = '#BA1B1B';
 const BRAND_BLACK = '#000000';
 const BRAND_WHITE = '#F1F1F1';
 
+// --- ICON TYPES ---
+interface IconProps {
+  // FIX: Made 'path' optional with '?' to satisfy dynamic component rendering (Error: 308)
+  path?: string;
+  className?: string;
+  color?: string;
+  size?: string;
+}
+
+// --- GAUGE TYPES ---
+interface CircleGaugeProps {
+  size?: number;
+  strokeWidth?: number;
+  percent: number; // Fix for implicit 'any' error
+  color: string;
+  label: string;
+}
+
 // --- ICON COMPONENTS ---
-const Icon = ({ path, className = 'w-6 h-6', color = BRAND_RED, size = '24' }) => (
+const Icon = ({ path, className = 'w-6 h-6', color = BRAND_RED, size = '24' }: IconProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox={`0 0 ${size} ${size}`}
@@ -21,19 +39,21 @@ const Icon = ({ path, className = 'w-6 h-6', color = BRAND_RED, size = '24' }) =
     strokeLinejoin="round"
     className={className}
   >
-    <path d={path} />
+    {/* Only render path if it exists, though in wrapper components it always will */}
+    {path && <path d={path} />}
   </svg>
 );
 
-const UserIcon = (props) => <Icon path="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" {...props} />;
-const ZapIcon = (props) => <Icon path="M13 2L3 14h9l-1 8 10-12h-9l1-8z" {...props} />;
-const TargetIcon = (props) => <Icon path="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 10a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 2v2M22 12h-2M12 22v-2M2 12h2" {...props} />;
-const CodeIcon = (props) => <Icon path="M16 18l4-4-4-4M8 6l-4 4 4 4M21 12H3" {...props} />;
-const PhoneIcon = (props) => <Icon path="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-8.15-8.15 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 3.08 2h3a2 2 0 0 1 2 1.74A17.47 17.47 0 0 0 8.58 6 2 2 0 0 1 8 7.5c0 .77-.42 1.34-.67 1.76a4.05 4.05 0 0 0-.29.43 2 2 0 0 1-2 2.11H4a2 2 0 0 1-2-2 16 16 0 0 1 1.5-4.5 2 2 0 0 1 1.7-1.42A19.89 19.89 0 0 1 18 3.5a2 2 0 0 1 1.7-1.42 16 16 0 0 1 4.5 1.5 2 2 0 0 1 2 2z" {...props} />;
-const MailIcon = (props) => <Icon path="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM22 6l-10 7L2 6" {...props} />;
-const MapPinIcon = (props) => <Icon path="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" {...props} />;
-const LinkedInIcon = (props) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" {...props}>
+// Wrapper icons: Uses the Rest Operator ({ path, ...rest }) to prevent 'path' being passed twice.
+const UserIcon = ({ path, ...rest }: IconProps) => <Icon path="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" {...rest} />;
+const ZapIcon = ({ path, ...rest }: IconProps) => <Icon path="M13 2L3 14h9l-1 8 10-12h-9l1-8z" {...rest} />;
+const TargetIcon = ({ path, ...rest }: IconProps) => <Icon path="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 10a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 2v2M22 12h-2M12 22v-2M2 12h2" {...rest} />;
+const CodeIcon = ({ path, ...rest }: IconProps) => <Icon path="M16 18l4-4-4-4M8 6l-4 4 4 4M21 12H3" {...rest} />;
+const PhoneIcon = ({ path, ...rest }: IconProps) => <Icon path="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-8.15-8.15 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 3.08 2h3a2 2 0 0 1 2 1.74A17.47 17.47 0 0 0 8.58 6 2 2 0 0 1 8 7.5c0 .77-.42 1.34-.67 1.76a4.05 4.05 0 0 0-.29.43 2 2 0 0 1-2 2.11H4a2 2 0 0 1-2-2 16 16 0 0 1 1.5-4.5 2 2 0 0 1 1.7-1.42A19.89 19.89 0 0 1 18 3.5a2 2 0 0 1 1.7-1.42 16 16 0 0 1 4.5 1.5 2 2 0 0 1 2 2z" {...rest} />;
+const MailIcon = ({ path, ...rest }: IconProps) => <Icon path="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM22 6l-10 7L2 6" {...rest} />;
+const MapPinIcon = ({ path, ...rest }: IconProps) => <Icon path="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" {...rest} />;
+const LinkedInIcon = ({ path, ...rest }: IconProps) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" {...rest}>
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" />
   </svg>
 );
@@ -107,7 +127,7 @@ const statsData = [
 ];
 
 // --- CIRCLE GAUGE COMPONENT ---
-const CircleGauge = ({ size = 80, strokeWidth = 8, percent, color, label }) => {
+const CircleGauge = ({ size = 80, strokeWidth = 8, percent, color, label }: CircleGaugeProps) => {
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const animationControls = useAnimation();
@@ -282,9 +302,10 @@ const App = () => {
                 visible: { opacity: 1, y: 0 },
               }}
               transition={{ duration: 0.6, ease: 'easeOut' }}
-              className="flex flex-col items-center border border-gray-700 border-t-4 border-t-[#BA1B1B] bg-gray-800 rounded-2xl p-8 shadow-md hover:shadow-2xl hover:scale-[1.03] transition-transform duration-300 group relative overflow-hidden"
+              className="flex flex-col items-center border border-gray-700 border-t-4 border-t-[#BA1B1B] bg-gray-800 rounded-2xl p-8 shadow-md hover:shadow-2xl hover:ring-2 hover:ring-[#BA1B1B] transition-transform duration-300 group relative overflow-hidden"
             >
               <div className="mb-4 z-10">
+                {/* FIX: IconComponent can now be rendered without explicitly passing the 'path' prop here */}
                 <IconComponent color={BRAND_RED} size="36" className="w-9 h-9" />
               </div>
               <h3 className="text-xl font-semibold mb-2 text-center z-10 text-white">{title}</h3>
@@ -498,19 +519,19 @@ const App = () => {
       <Footer />
 
       <style jsx>{`
-        .blinking-cursor {
-          animation: blink 1s step-end infinite;
-        }
-        @keyframes blink {
-          from,
-          to {
-            opacity: 1;
-          }
-          50% {
-            opacity: 0;
-          }
-        }
-      `}</style>
+        .blinking-cursor {
+          animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+          from,
+          to {
+            opacity: 1;
+          }
+          50% {
+            opacity: 0;
+          }
+        }
+      `}</style>
     </div>
   );
 };
